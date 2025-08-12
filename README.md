@@ -1,12 +1,72 @@
-# React + Vite
+# Custom Tokenizer In JS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A **character-based tokenizer** built in JavaScript that converts text into tokens using a predefined vocabulary.  
+The vocabulary is stored in [`src/assets/vocab.json`](./src/assets/vocab.json), and the project also includes a **custom React hook** for easy integration into React applications.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📸 Screenshot
 
-## Expanding the ESLint configuration
+![Project Screenshot](./src/assets/demo.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🚀 Features
+
+- Character-based tokenization.
+- Uses a custom vocabulary from `vocab.json`.
+- Converts text into tokens based on the predefined vocabulary.
+- Includes a **React hook** for easy usage in React components.
+- Built with **Vite** for fast development.
+
+---
+
+## 🛠 Installation
+
+Make sure you have **Node.js** and **npm** installed.
+
+```bash
+# Clone the repository
+git clone https://github.com/girishsinha/costum-tokenizer.git
+
+# Navigate into the project folder
+cd custom-tokenizer
+
+# Install dependencies
+npm install
+
+# run in local
+npm run dev
+```
+
+## 📜 How It Works
+
+Loads vocab.json from the assets folder.
+
+Splits input text into characters.
+
+Matches each character to its corresponding token in the vocabulary.
+
+Returns an array of tokens.
+
+## 📦 React Hook
+
+The project includes a hook for easy usage in React:
+
+```javascript
+import vocab from "./assets/vocab.json";
+
+// Reverse mapping for decoding
+const idToChar = Object.fromEntries(
+  Object.entries(vocab).map(([char, id]) => [id, char])
+);
+
+export const useEncode = (sentence) => {
+  const unkId = vocab["<UNK>"];
+  return sentence.split("").map((char) => vocab[char] ?? unkId);
+};
+
+export const useDecode = (tokens) => {
+  return tokens.map((id) => idToChar[id] ?? "<UNK>").join("");
+};
+```

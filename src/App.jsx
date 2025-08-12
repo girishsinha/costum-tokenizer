@@ -10,7 +10,7 @@ function App() {
   const [count, setCount] = useState(0);
 
   return (
-    <main className=" w-screen">
+    <main className="flex items-center flex-col h-screen gap-30 w-screen">
       <h1 className="text-center m-6"> CUSTOM TOKENIZER In JS</h1>
       <Inputboxes />
     </main>

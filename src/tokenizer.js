@@ -1,6 +1,3 @@
-
-
-
 import vocab from "./assets/vocab.json"
 
 
@@ -13,14 +10,11 @@ export const useEncode = (sentence) => {
 
     const unkId = vocab["<UNK>"];
     return sentence.split("").map(char => vocab[char] ?? unkId);
-
-
 }
 
 
 export const useDecode = (tokens) => {
 
     return tokens.map(id => idToChar[id] ?? "<UNK>").join("");
-
 }
 
